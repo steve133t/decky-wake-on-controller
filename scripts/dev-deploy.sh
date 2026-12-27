@@ -67,7 +67,7 @@ ok "${REMOTE_PATH} ready"
 
 # ── 5. Copy plugin files ──────────────────────────────────────────────────────
 step "Copying plugin files"
-FILES=("dist" "main.py" "plugin.json")
+FILES=("dist" "main.py" "plugin.json" "package.json")
 for item in "${FILES[@]}"; do
     [[ -e "${SCRIPT_DIR}/${item}" ]] || err "${item} not found — did the build succeed?"
     if [[ "$DECK_IP" == "localhost" || "$DECK_IP" == "127.0.0.1" ]]; then

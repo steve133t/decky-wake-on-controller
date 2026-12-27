@@ -1,14 +1,15 @@
 {
   "name": "decky-wake-on-controller",
-  "version": "1.0.0",
+  "version": "1.0.25",
   "description": "Wake your Steam Deck from sleep by pressing the home button on any Bluetooth controller",
+  "repository": "https://github.com/steve133t/decky-wake-on-controller",
   "scripts": {
     "build": "rollup -c",
     "watch": "rollup -c -w"
   },
   "license": "GPL-2.0-or-later",
   "devDependencies": {
-    "@decky/api": "*",
+    "@decky/api": "1.1.3",
     "@decky/ui": "*",
     "@rollup/plugin-commonjs": "^28.0.0",
     "@rollup/plugin-json": "^6.0.0",

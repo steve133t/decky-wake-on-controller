@@ -26,6 +26,17 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check that the versions match the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PACKAGE="$(node -p "require('./package.json').version")"
+          PLUGIN="$(node -p "require('./plugin.json').version")"
+          if [ "$TAG" != "$PACKAGE" ] || [ "$TAG" != "$PLUGIN" ]; then
+            echo "Tag is $TAG, package.json is $PACKAGE, plugin.json is $PLUGIN. Make all three the same."
+            exit 1
+          fi
+
       - name: Install JS dependencies
         run: pnpm install --no-frozen-lockfile
 
@@ -39,6 +50,7 @@ jobs:
           cp -r dist        "dist-zip/${PLUGIN_NAME}/"
           cp    main.py     "dist-zip/${PLUGIN_NAME}/"
           cp    plugin.json "dist-zip/${PLUGIN_NAME}/"
+          cp    package.json "dist-zip/${PLUGIN_NAME}/"
           cd dist-zip
           zip -r "../${PLUGIN_NAME}.zip" "${PLUGIN_NAME}/"
 
